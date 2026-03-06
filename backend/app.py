@@ -209,4 +209,4 @@ if __name__ == "__main__":
     log.info(f"GROQ_API_KEY loaded : {bool(api_key)}")
     log.info(f"GROQ_API_KEY prefix : {api_key[:8] + '...' if api_key else 'MISSING — check your .env file'}")
     log.info("Starting Flask on http://127.0.0.1:5000")
-    app.run(debug=True, port=5000)
+    app.run(debug=True, port=5000, use_reloader=False)
