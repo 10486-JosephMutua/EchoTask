@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background-color: #F5F0E8;
+    color: #0D0D0D;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+}
+
+@layer components {
+  .grain-overlay {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 128px 128px;
+  }
+
+  .card-work {
+    border-left: 3px solid #1A3A5C;
+    background: #E8EEF5;
+  }
+
+  .card-delegated {
+    border-left: 3px solid #5C1A3A;
+    background: #F5E8EE;
+  }
+
+  .card-personal {
+    border-left: 3px solid #1A5C2E;
+    background: #E8F5ED;
+  }
+
+  .btn-primary {
+    @apply bg-accent text-paper font-display font-semibold px-6 py-3 rounded-none transition-all duration-150 hover:bg-accentDark active:scale-95;
+  }
+
+  .recording-ring {
+    animation: recordPulse 1.5s ease-in-out infinite;
+  }
+
+  @keyframes recordPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(232, 68, 26, 0.4); }
+    50% { box-shadow: 0 0 0 16px rgba(232, 68, 26, 0); }
+  }
+
+  .waveform-bar {
+    animation: waveAnim 0.8s ease-in-out infinite alternate;
+  }
+
+  @keyframes waveAnim {
+    from { height: 4px; }
+    to { height: 24px; }
+  }
+}
